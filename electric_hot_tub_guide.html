@@ -1,262 +1,112 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-GB">
 <head>
-<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Electric Hot Tub Guide</title>
+<meta name="robots" content="noindex, nofollow">
+<title>Connecting Your Electric Hot Tub | Barrel Sauna UK</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <style>
+/* ===== Design system v12. Change a colour here and it changes everywhere. ===== */
 :root{
-  --ground:#16261C;--deep:#1F3D28;--forest:#2B5336;--mid:#417C51;--sage:#50795F;--sagepale:#8fae86;
-  --honey:#C08B41;--honeylight:#D6A868;--tint:#eef4ef;--tint2:#dbe7dd;--wa:#31D24F;--white:#ffffff;
-  --line:rgba(31,61,40,.12);
+  --ground:#0B2E27; --header:#0E4722;
+  --gold:#C9A23F; --gold-pale:#F3DFA0; --gold-dark:#8A6A1C;
+  --cream-light:#FAF8F3; --cream:#F2EEE4; --cream-deep:#EDE6D3;
+  --ink:#2E2E29; --ink-muted:#5A554B; --mist:#D5E0DA; --rule:rgba(138,106,28,.32);
+  --serif:'Crimson Pro',Georgia,serif; --sans:'Lato',Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Raleway,Arial,sans-serif;font-weight:400;color:var(--deep);background:var(--white);line-height:1.6;font-size:17px}
-img{display:block;max-width:100%}
-a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-.kicker{font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--honey)}
-.dark .kicker,.hero .kicker,.band .kicker{color:var(--honeylight)}
-h1,h2,h3{font-weight:700;line-height:1.15}
-h1{font-size:clamp(32px,5vw,54px);color:var(--white)}
-h2{font-size:clamp(26px,3.6vw,38px);color:var(--deep);margin:10px 0 16px}
-.dark h2,.band h2{color:var(--white)}
-.acc{color:var(--honey)}
-.dark .acc,.hero .acc,.band .acc{color:var(--honeylight)}
-p.lead{font-size:18px;max-width:680px}
-section{padding:80px 0}
-.dark{background:var(--forest);color:#e7efe8}
-.tintbg{background:var(--tint)}
-
-/* hero: image shown whole, text over it on wide screens */
-.hero{position:relative;background:var(--ground)}
-.hero{height:clamp(420px,62vh,600px);overflow:hidden}
-.hero img{width:100%;height:100%;object-fit:cover;object-position:center 80%}
-.hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,38,28,.15) 0%,rgba(22,38,28,.55) 55%,rgba(22,38,28,.88) 100%)}
-.hero .text{position:absolute;left:0;right:0;bottom:0;padding:0 0 56px}
-.hero p{color:#e7efe8;max-width:600px;margin-top:14px;font-size:18px}
-.logo{position:absolute;top:22px;left:24px;width:150px}
-
-/* lift cards */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
-.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 10px 30px rgba(22,38,28,.08)}
-.card .ct{font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--deep);margin-bottom:8px}
-.card p{font-size:16px;color:#2f4a37}
-.pill{display:flex;align-items:center;gap:18px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:14px 26px 14px 14px;box-shadow:0 10px 30px rgba(22,38,28,.08);margin-top:34px;max-width:620px}
-.pill img{height:64px;width:auto}
-.pill .ct{font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13px}
-.pill p{font-size:15px;color:var(--sage)}
-
-/* route diagram */
-.split{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center;margin-top:30px}
-.diagram{background:var(--white);border-radius:18px;padding:18px}
-.diagram svg{width:100%;height:auto;display:block}
-.steps{list-style:none}
-.steps li{display:flex;gap:16px;margin-bottom:20px}
-.disc{flex:0 0 38px;height:38px;border-radius:50%;background:var(--honeylight);color:var(--ground);font-weight:700;display:flex;align-items:center;justify-content:center}
-.steps .t{font-weight:700;color:var(--white)}
-
-/* spec table */
-.spec{width:100%;border-collapse:separate;border-spacing:0;margin-top:30px;background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(22,38,28,.08)}
-.spec td{padding:18px 22px;border-bottom:1px solid var(--line);vertical-align:top;font-size:16px}
-.spec tr:last-child td{border-bottom:0}
-.spec td:first-child{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:var(--sage);width:30%;padding-top:21px}
-
-/* circle insert */
-.circle{display:flex;align-items:center;gap:22px;margin-top:40px}
-.circle img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid var(--white);box-shadow:0 10px 30px rgba(22,38,28,.15)}
-.circle .cap{font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:var(--sage);max-width:300px;line-height:1.7}
-
-/* details band */
-.band{position:relative;background:var(--ground)}
-.band{height:clamp(320px,45vh,440px);overflow:hidden}
-.band img{width:135%;max-width:none;height:100%;object-fit:cover;object-position:left center}
-.band .veil{position:absolute;inset:0;background:rgba(22,38,28,.62)}
-.band .text{position:absolute;inset:0;display:flex;align-items:center}
-.band p{color:#e7efe8;max-width:560px}
-
+html{-webkit-text-size-adjust:100%}
+body{font:400 18px/1.65 var(--sans);color:var(--ink);background:#fff;font-variant-numeric:lining-nums}
+img,svg{display:block;max-width:100%}
+a{color:var(--header)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--ground);line-height:1.12}
+h2{font-size:clamp(38px,5vw,56px);margin-bottom:18px}h2 em{color:var(--gold-dark)}
+h1,h2,h3{text-wrap:balance}
+h3{font-size:28px;margin-bottom:8px}
+.kicker{font:700 13px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:12px}
+.lead{font-size:20px;max-width:760px}
+section{padding:88px 0}
+.btn{display:inline-block;background:var(--gold);color:var(--ground);border:1px solid var(--gold);border-radius:1px;padding:14px 22px;font:700 13px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;text-align:center}
+.btn:hover{background:var(--gold-pale)}.ghost{background:none;border-color:var(--gold-dark)}
+.dark{background:var(--ground);color:var(--mist)}.dark h2,.dark h3,.dark h1{color:#fff}.dark em{color:var(--gold-pale)}.dark .kicker{color:var(--gold)}
+.top{background:var(--header);border-bottom:1px solid var(--gold);padding:8px 0}.top .wrap{display:flex;justify-content:space-between;align-items:center}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;padding:0}
+.hero .text{align-self:center;justify-self:end;width:100%;max-width:600px;padding:72px 56px 72px 32px}
+.hero h1{font-size:clamp(46px,5.4vw,76px);line-height:1.04;margin-bottom:20px}.hero p:last-child{font-size:20px}
+.hero img{width:100%;height:100%;max-height:680px;object-fit:cover}
+/* three parts */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:44px}.three div{border-top:1px solid var(--gold);padding-top:20px}
+/* route */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;margin-top:36px}
+.plan text{font:400 17px var(--sans);fill:var(--ink)}.plan .b{font-weight:700;fill:var(--ground)}.plan .w{font-weight:700;fill:#fff}.plan svg{width:100%;height:auto}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);border-top:1px solid var(--gold);padding:20px 0}
+.steps li::before{content:counter(s);font:500 30px/1.1 var(--serif);color:var(--gold)}
+.steps h3{font-size:25px;margin-bottom:4px}
+.note{background:var(--cream);border-left:3px solid var(--gold);padding:20px 24px;margin-top:36px;max-width:860px}.dark .note{background:rgba(255,255,255,.07);color:#fff;max-width:none}.note b{display:block}
+/* specification */
+.spec{margin-top:36px;border-bottom:1px solid var(--gold)}
+.spec div{display:grid;grid-template-columns:220px minmax(0,1fr);gap:4px 32px;border-top:1px solid var(--rule);padding:18px 0;break-inside:avoid}.spec div:first-child{border-color:var(--gold)}
+.spec dt{font:500 25px/1.25 var(--serif);color:var(--ground)}.spec dd{max-width:760px}
+/* photo band */
+.photo{position:relative;padding:0;min-height:440px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(11,46,39,.86),rgba(11,46,39,.45)),url('https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ad9e97b3699fd27a0927911.jpg') center/cover var(--ground)}
+.photo .wrap{width:100%;padding-top:72px;padding-bottom:72px}.photo p:last-child{max-width:520px;color:#fff;font-size:20px}
 /* checklist */
-.ticks{list-style:none;margin-top:22px}
-.ticks li{padding:14px 0 14px 40px;border-bottom:1px solid var(--line);position:relative}
-.ticks li:before{content:"";position:absolute;left:0;top:15px;width:24px;height:24px;border-radius:50%;background:var(--honey)}
-.ticks li:after{content:"";position:absolute;left:8px;top:20px;width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
-.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:15px 30px;font-size:15px}
-.btn.honey{background:var(--honey);color:#fff}
-.btn.wa{background:var(--wa);color:#fff}
-.btn.line{border:1px solid var(--deep);color:var(--deep)}
-
-/* footer */
-footer{background:var(--ground);color:#e7efe8;padding:70px 0 80px;border-radius:28px 28px 0 0}
-footer .sig{background:#fff;border-radius:18px;padding:12px;max-width:520px;margin-top:26px}
-footer .sig img{width:100%;height:auto;border-radius:10px}
-footer .fine-print{font-size:13px;color:var(--sagepale);margin-top:26px}
-
-@media (max-width:820px){
-  body{font-size:16px}
-  section{padding:56px 0}
-  .wrap{padding:0 16px}
-  .cards{grid-template-columns:1fr}
-  .split{grid-template-columns:1fr}
-  .hero{height:440px}
-  .hero .text{padding:0 0 32px}
-  .band{height:360px}
-  .logo{width:110px;top:14px;left:16px}
-  .pill{border-radius:18px}
-  .spec td{display:block;width:100%!important;border-bottom:0;padding:6px 18px}
-  .spec td:first-child{padding-top:18px}
-  .spec tr{display:block;border-bottom:1px solid var(--line);padding-bottom:12px}
-  .spec tr:last-child{border-bottom:0}
-}
+.cream{background:var(--cream-light)}
+.check{columns:2;column-gap:64px;margin-top:32px}.check li{break-inside:avoid}.check li::before{color:var(--gold-dark)}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.end{padding-top:64px}.end .wrap{padding-bottom:48px}.end .wrap p+p{margin-top:12px}.end small{font-size:15px;color:var(--ink-muted);line-height:1.6}.end img{width:100%;height:auto}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero .text{max-width:none;justify-self:start;padding:56px 32px}.hero img{aspect-ratio:1.25;object-position:center 75%;height:auto}.split{grid-template-columns:1fr;gap:36px}.three{grid-template-columns:1fr;gap:28px}.check{columns:1}}
+@media(max-width:640px){.wrap{padding:0 20px}.hero .text{padding:44px 20px}section{padding:60px 0}.photo{padding:0}.spec div{grid-template-columns:1fr}.top .btn{padding:12px 14px;letter-spacing:.08em}.btns .btn{width:100%}.end{padding-bottom:0}}
+@media print{.top .btn,.btns,.photo,.hero img,.end img{display:none}.kicker,h2,h3,.lead{break-after:avoid}.note,.plan,.three div{break-inside:avoid}.note{margin-top:16px}.hero{display:block}section,.hero .text{padding:16px 0}body{font-size:11pt}h2{font-size:22pt}.dark,.dark h1,.dark h2,.dark h3,.dark em,.dark .kicker,.dark .note{background:none;color:#000}.plan{max-width:300px}.steps li{break-inside:avoid}}
 </style>
 </head>
 <body>
+<header class="top"><div class="wrap"><a href="https://www.barrelsaunauk.com"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a159cbca7ceea4e5718f77f.png" alt="Barrel Sauna UK" width="84" height="84"></a><a class="btn" href="#spec">For your electrician</a></div></header>
 
-<header class="hero">
-  <img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a80d42b99074f5ef65d1e0d.png" alt="Barrel Sauna UK electric hot tub">
-  <div class="veil"></div>
-  <div class="text">
-    <div class="wrap">
-      <div class="kicker">Owner's handbook · Electrical</div>
-      <h1>Connecting your <span class="acc">electric</span> hot tub</h1>
-      <p>For Smart Electric and heat pump builds. Pass this guide to your electrician before your tub arrives, so the supply is planned and your garden stays exactly as you want it.</p>
-    </div>
-  </div>
-</header>
+<div class="hero dark"><div class="text"><p class="kicker">Owner's guide</p><h1>Connecting your <em>electric hot tub</em></h1><p>For Smart Electric, Hybrid and heat pump tubs. Give this guide to your electrician before your tub arrives, so the supply is planned in good time.</p></div><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a80d42b99074f5ef65d1e0d.png" alt="Square electric hot tub with thermowood cladding and steps on a stone patio" width="1024" height="1024"></div>
 
-<section>
-  <div class="wrap">
-    <div class="kicker">What sits where</div>
-    <h2>Everything electrical is in <span class="acc">one</span> place</h2>
-    <p class="lead">Your tub is built so there is a single connection point. Nothing needs wiring around the outside of the tub, and no cable has to cross a patio or lawn.</p>
+<section><div class="wrap"><p class="kicker">What sits where</p><h2>One connection, <em>in one place</em></h2><p class="lead">Your tub has a single connection point, so nothing needs wiring around the outside of it.</p>
+<div class="three"><div><h3>The equipment bay</h3><p>The heater, the jet pump and the Balboa control box sit together inside the cladding, behind one service door. This is where the supply connects.</p></div><div><h3>The heat pump</h3><p>If you have one, it stands on firm, level ground beside the service door and connects to the tub by its water pipes. Leave clear space around it so air can move.</p></div><div><h3>Your choice of side</h3><p>We can turn the tub so the service door and heat pump face the side closest to your supply. Tell us which side suits you before delivery.</p></div></div></div></section>
 
-    <div class="cards">
-      <div class="card">
-        <div class="ct">The equipment bay</div>
-        <p>The heater, the jet pump and the Balboa control box sit together inside the cladding, behind one service door on one side of the tub. This is where the supply connects.</p>
-      </div>
-      <div class="card">
-        <div class="ct">The heat pump</div>
-        <p>Where a heat pump is fitted, it is a separate unit that stands on the ground beside the tub on the service side, connected to the tub by its water pipes.</p>
-      </div>
-      <div class="card">
-        <div class="ct">Your choice of side</div>
-        <p>When we position your tub we turn it so the service door and heat pump face whichever side is closest to your supply. Just let us know which side suits you.</p>
-      </div>
-    </div>
+<section class="dark"><div class="wrap"><p class="kicker">Planning the cable</p><h2>From your fuse board <em>to the tub</em></h2>
+<div class="split"><div class="plan"><svg viewBox="0 0 420 430" role="img" aria-label="Plan of a garden. The cable runs from the fuse board along a wall or fence, around the patio, to an isolator at least 2 metres from the water. A final cable then runs to the service side of the tub, where the heat pump stands.">
+<rect width="420" height="430" fill="#FAF8F3"/>
+<path d="M150 22H404V416" fill="none" stroke="#5A554B" stroke-width="5"/>
+<rect x="14" y="14" width="136" height="92" fill="#fff" stroke="#0B2E27" stroke-width="2"/>
+<text x="26" y="42" class="b">House</text><text x="26" y="88">Fuse board</text><rect x="122" y="70" width="20" height="26" fill="#C9A23F"/>
+<rect x="160" y="112" width="190" height="86" fill="#EDE6D3" stroke="#8A6A1C" stroke-dasharray="6 5"/><text x="255" y="161" text-anchor="middle" class="b">Patio</text>
+<path d="M142 83H386V300" fill="none" stroke="#C9A23F" stroke-width="5" stroke-dasharray="11 6"/>
+<text x="272" y="52" text-anchor="middle">Along a wall or fence</text>
+<rect x="24" y="250" width="170" height="150" fill="#fff" stroke="#0B2E27" stroke-width="2"/><rect x="36" y="262" width="146" height="126" fill="#D5E0DA"/>
+<text x="109" y="320" text-anchor="middle" class="b">Hot tub</text><text x="109" y="343" text-anchor="middle">Service side</text><path d="M160 338H184" stroke="#8A6A1C" stroke-width="2"/>
+<rect x="194" y="258" width="8" height="134" fill="#8A6A1C"/>
+<path d="M386 304H202" fill="none" stroke="#C9A23F" stroke-width="5"/>
+<path d="M182 236V252M386 236V252M184 244H384" stroke="#0B2E27" stroke-width="1.5"/><path d="M192 239L184 244L192 249M376 239L384 244L376 249" fill="none" stroke="#0B2E27" stroke-width="1.5"/>
+<text x="284" y="232" text-anchor="middle" class="b">At least 2m</text>
+<rect x="374" y="290" width="24" height="28" fill="#0B2E27"/><text x="366" y="292" text-anchor="end">Isolator</text>
+<rect x="210" y="334" width="104" height="58" fill="#0E4722"/><text x="262" y="369" text-anchor="middle" fill="#fff" class="w">Heat pump</text>
+</svg></div><ol class="steps"><li><div><h3>One cable from your fuse board</h3><p>A single dedicated supply runs from your consumer unit. Your electrician supplies it and sizes it for the length of the run.</p></div></li><li><div><h3>Around the garden, not across it</h3><p>Armoured cable clipped along a wall or fence, or through an existing duct, leaves a finished patio or lawn untouched.</p></div></li><li><div><h3>An isolator away from the water</h3><p>A weatherproof switch at least 2m from the water, where you can see it from the tub. The final cable then runs into the equipment bay from underneath.</p></div></li></ol></div>
+<div class="note"><b>Get your quotes early</b>Use this guide to ask electricians for prices now. Don't book a fixed date until we have confirmed your installation.</div></div></section>
 
-    <div class="pill">
-      <img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee1430b0f957ccb86d28.png" alt="Hot tub line drawing">
-      <div>
-        <div class="ct">Circle and square electric tubs</div>
-        <p>Balboa heater and control system, jets, LED lighting and the optional 7kW heat pump.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<section id="spec"><div class="wrap"><p class="kicker">For your electrician</p><h2>Connection <em>specification</em></h2><p class="lead">The exact ratings are on the label inside the service door. If anything here differs from the label, follow the label.</p>
+<dl class="spec"><div><dt>Connection</dt><dd>Hardwired by a qualified electrician. Electric, Hybrid and heat pump tubs draw too much for a 13A socket. If your tub arrives with a 13A plug fitted, don't plug it in. Ask your electrician first.</dd></div><div><dt>Circuit</dt><dd>A dedicated circuit from the consumer unit, with nothing else connected to it. No extension leads or adaptors.</dd></div><div><dt>Supply rating</dt><dd>Taken from the label inside the service door. It shows a general power range and a set of tick boxes. Add up the ticked items only, and size the circuit so the heater, jets and lights can all run together.</dd></div><div><dt>Protection</dt><dd>30mA RCD, Type A, with a curve C MCB to handle pump start up. A heat pump may need a different type, as below.</dd></div><div><dt>Cable</dt><dd>Sized by your electrician for the length and method of the route. Armoured cable along a wall or fence where possible, with flexible H07RN-F for the final run into the equipment bay.</dd></div><div><dt>Isolator</dt><dd>Weatherproof rotary isolator, IP54 or better, at least 2m from the water and within sight of the tub. Your electrician confirms the position.</dd></div><div><dt>Heat pump</dt><dd>Work from the power input on the heat pump's own data plate. The 7kW in its name describes the heat it can give out, not the electricity it uses. Inverter heat pumps can call for a Type B or Type F RCD, so check the plate before choosing protection.</dd></div><div><dt>Earthing</dt><dd>Correct earthing, with supplementary bonding to any accessible metalwork around the tub. Your electrician decides which earthing arrangement suits your property's supply.</dd></div><div><dt>Standards</dt><dd>All work to BS 7671, following Section 702 for pools and other basins, by a registered electrician (NICEIC, NAPIT, ECA or equivalent). In England and Wales, Part P of the Building Regulations applies too. Anywhere else, your electrician follows the local building rules.</dd></div></dl>
+<div class="note"><b>Who does the electrical work</b>Barrel Sauna UK does not carry out electrical connections. Your own qualified electrician designs, connects, tests and certifies the supply.</div></div></section>
 
-<section class="dark">
-  <div class="wrap">
-    <div class="kicker">Planning the cable route</div>
-    <h2>From your board to the tub, <span class="acc">out of sight</span></h2>
-    <div class="split">
-      <div class="diagram">
-        <svg viewBox="0 0 520 380" xmlns="http://www.w3.org/2000/svg" font-family="Raleway, Arial, sans-serif">
-          <rect x="0" y="0" width="520" height="380" rx="12" fill="#eef4ef"/>
-          <rect x="20" y="20" width="150" height="90" rx="6" fill="#ffffff" stroke="#1F3D28" stroke-width="2"/>
-          <text x="95" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#1F3D28">HOUSE</text>
-          <rect x="132" y="80" width="26" height="20" rx="3" fill="#C08B41"/>
-          <text x="95" y="96" text-anchor="middle" font-size="11" fill="#50795F">fuse board</text>
-          <rect x="190" y="130" width="160" height="110" rx="6" fill="#dbe7dd" stroke="#8fae86" stroke-width="2" stroke-dasharray="6 5"/>
-          <text x="270" y="190" text-anchor="middle" font-size="14" font-weight="700" fill="#50795F">PATIO</text>
-          <path d="M158 92 L480 92 L480 300 L430 300" fill="none" stroke="#C08B41" stroke-width="4" stroke-dasharray="10 6"/>
-          <text x="330" y="84" text-anchor="middle" font-size="11" fill="#1F3D28">along a wall or fence, no digging</text>
-          <rect x="300" y="262" width="120" height="96" rx="8" fill="#ffffff" stroke="#1F3D28" stroke-width="2"/>
-          <text x="360" y="306" text-anchor="middle" font-size="13" font-weight="700" fill="#1F3D28">HOT TUB</text>
-          <rect x="414" y="270" width="8" height="80" fill="#C08B41"/>
-          <text x="360" y="324" text-anchor="middle" font-size="10" fill="#50795F">service side</text>
-          <rect x="436" y="318" width="54" height="40" rx="5" fill="#417C51"/>
-          <text x="463" y="342" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">PUMP</text>
-          <circle cx="430" cy="300" r="9" fill="#1F3D28"/>
-          <text x="476" y="287" text-anchor="end" font-size="10" fill="#1F3D28">isolator</text>
-        </svg>
-      </div>
-      <ol class="steps">
-        <li><span class="disc">1</span><div><div class="t">One cable from your board</div>A single dedicated supply runs from your consumer unit to the tub. Your electrician supplies and sizes it for the length of the run.</div></li>
-        <li><span class="disc">2</span><div><div class="t">Routed round, not across</div>Armoured cable clipped along a wall or fence, or through an existing duct, so a finished patio or new lawn stays untouched.</div></li>
-        <li><span class="disc">3</span><div><div class="t">An isolator beside the tub</div>A weatherproof switch within sight of the tub, then a short tail into the equipment bay from underneath.</div></li>
-      </ol>
-    </div>
-  </div>
-</section>
+<section class="photo dark"><div class="wrap"><p class="kicker">Worth the wait</p><h2>Warm water, <em>ready for you</em></h2><p>Set your temperature on the panel and let the heater do the work.</p></div></section>
 
-<section>
-  <div class="wrap">
-    <div class="kicker">For your electrician</div>
-    <h2>Connection <span class="acc">specification</span></h2>
-    <p class="lead">Hand this table to your electrician. The exact ratings for your tub are on the data plate inside the service door, and those always take priority.</p>
-    <table class="spec">
-      <tr><td>Connection</td><td>Hardwired. Electric and heat pump tubs are not fitted with a plug, as the load is too high for a 13A socket.</td></tr>
-      <tr><td>Circuit</td><td>A dedicated circuit from the consumer unit, with nothing else connected to it.</td></tr>
-      <tr><td>Supply rating</td><td>Taken from the data plate inside the service door. Your electrician sizes the circuit so the heater, jets and lights can all run together.</td></tr>
-      <tr><td>Protection</td><td>30mA RCD, Type A, with a curve C MCB to handle pump start up.</td></tr>
-      <tr><td>Cable</td><td>Sized by your electrician for the route length and installation method. Armoured cable, run along a wall or fence where possible, and flexible H07RN-F for the final tail into the equipment bay.</td></tr>
-      <tr><td>Isolator</td><td>Weatherproof rotary isolator, IP54 or better, within sight of the tub, 1.5 to 3m away and outside zones 0 and 1.</td></tr>
-      <tr><td>Heat pump</td><td>Allow for the heat pump's power at the tub. Its own data plate confirms its rating and connection. Inverter heat pumps can call for a Type B or Type F RCD, so check the heat pump plate before choosing protection.</td></tr>
-      <tr><td>Earthing</td><td>Correct earthing with supplementary bonding to any accessible metalwork around the tub.</td></tr>
-      <tr><td>Standards</td><td>All work to BS 7671, including Section 702 for pools and spas, and Part P of the Building Regulations, by a registered electrician (NICEIC, NAPIT, ECA or equivalent).</td></tr>
-    </table>
+<section class="cream"><div class="wrap"><p class="kicker">Before you get in</p><h2>First switch on, <em>step by step</em></h2>
+<ol class="steps check"><li><div><h3>Wait for your electrician</h3><p>The connection is finished and tested, and you have the certificate. Don't switch anything on before that.</p></div></li><li><div><h3>Get the tub ready</h3><p>Close the drain, fit the filter and open the water valves.</p></div></li><li><div><h3>Fill it</h3><p>The water should sit at the marked level, above every jet and intake. A pump must never run dry.</p></div></li><li><div><h3>Look for leaks</h3><p>Check all the pipework and unions.</p></div></li><li><div><h3>Test the RCD</h3><p>Press its test button. It should trip straight away. Reset it before you carry on.</p></div></li><li><div><h3>Switch on</h3><p>The control system runs a priming sequence for four to five minutes before it heats. This is normal. If you have a heat pump, check that water is flowing back into the tub before you start it.</p></div></li><li><div><h3>Set your temperature</h3><p>Set it on the panel, then briefly test the jets and lights.</p></div></li><li><div><h3>Treat the water</h3><p>Balance and sanitise it, then test it, before anyone gets in.</p></div></li></ol>
+<div class="note"><b>Stop if something isn't right</b>If the RCD trips and won't reset, or you smell burning, switch off at the isolator, keep everyone out of the water and call your electrician.</div>
+<div class="note"><b>Keep your certificate</b>Keep your electrician's installation certificate with this guide. We may ask for it if you ever make a warranty claim, because damage caused by unsuitable wiring isn't covered.</div>
+<div class="btns"><a class="btn" href="mailto:info@barrelsaunauk.com">Ask us a question</a><a class="btn ghost" href="https://www.balboawater.com" target="_blank" rel="noopener">Balboa control systems</a></div></div></section>
 
-    <div class="circle">
-      <img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a9ffd1c641597c752ab184f.jpg" alt="Barrel Sauna UK nameplate">
-      <div class="cap">Every tub is photographed and filmed before it leaves our workshop</div>
-    </div>
-  </div>
-</section>
-
-<div class="band">
-  <img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a8a678dad59e6cfeda2e3b0.jpg" alt="Hot tub jets, close up">
-  <div class="veil"></div>
-  <div class="text">
-    <div class="wrap">
-      <div class="kicker">The details</div>
-      <h2>Comfort in the <span class="acc">details</span></h2>
-      <p>Stainless jets, an insulated shell and a thermowood finish, built to sit outside through a Welsh winter and hold its heat.</p>
-    </div>
-  </div>
-</div>
-
-<section class="tintbg">
-  <div class="wrap">
-    <div class="kicker">Before first switch on</div>
-    <h2>A quick <span class="acc">checklist</span></h2>
-    <ul class="ticks">
-      <li>Fill the tub so the water sits above every jet and intake. A pump must never run dry.</li>
-      <li>Check all pipework and unions for leaks.</li>
-      <li>Test the RCD using its test button.</li>
-      <li>Switch on. The control system runs a priming sequence for a few minutes before it heats. This is normal.</li>
-      <li>Set your temperature on the panel and briefly test the jets and lights.</li>
-      <li>Keep your electrician's installation certificate with this guide. It keeps your warranty valid.</li>
-    </ul>
-    <div class="btns">
-      <a class="btn line" href="https://www.balboawater.com">Balboa control systems</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="kicker">Your new hot tub</div>
-    <h2 style="color:#fff;margin-top:10px">Made to be <span class="acc" style="color:var(--honeylight)">enjoyed</span></h2>
-    <p>Everything your electrician needs is in this guide, on the data plate inside the service door and in the control system manual.</p>
-    <p style="margin-top:22px">The Barrel Sauna UK Team</p>
-    <div class="sig"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a96e859fac7854efe0a2fdc.jpeg" alt="Barrel Sauna UK"></div>
-    <p class="fine-print">Electrical work must be carried out by a qualified electrician. Barrel Sauna UK does not carry out electrical connections.</p>
-  </div>
-</footer>
-
+<footer class="end"><div class="wrap"><h3>The Barrel Sauna UK Team</h3><p><small>Barrel Sauna UK is a trading name of Thermal Living Limited. Company no. 17055364. Registered office: 14 Museum Place, Cardiff, CF10 3BH.</small></p></div><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a96e859fac7854efe0a2fdc.jpeg" width="1600" height="534" alt="Barrel Sauna UK. info@barrelsaunauk.com, +44 2920 676731, www.barrelsaunauk.com"></footer>
 </body>
 </html>
