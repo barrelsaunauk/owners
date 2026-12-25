@@ -1,261 +1,115 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-GB">
 <head>
-<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sauna Heater Guide</title>
+<meta name="robots" content="noindex, nofollow">
+<title>Connecting Your Sauna Heater | Barrel Sauna UK</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <style>
+/* ===== Design system v12. Change a colour here and it changes everywhere. ===== */
 :root{
-  --ground:#16261C;--deep:#1F3D28;--forest:#2B5336;--mid:#417C51;--sage:#50795F;--sagepale:#8fae86;
-  --honey:#C08B41;--honeylight:#D6A868;--tint:#eef4ef;--tint2:#dbe7dd;--wa:#31D24F;--white:#ffffff;
-  --line:rgba(31,61,40,.12);
+  --ground:#0B2E27; --header:#0E4722;
+  --gold:#C9A23F; --gold-pale:#F3DFA0; --gold-dark:#8A6A1C;
+  --cream-light:#FAF8F3; --cream:#F2EEE4; --cream-deep:#EDE6D3;
+  --ink:#2E2E29; --ink-muted:#5A554B; --mist:#D5E0DA; --rule:rgba(138,106,28,.32);
+  --serif:'Crimson Pro',Georgia,serif; --sans:'Lato',Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Raleway,Arial,sans-serif;font-weight:400;color:var(--deep);background:var(--white);line-height:1.6;font-size:17px}
-img{display:block;max-width:100%}
-a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-.kicker{font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--honey)}
-.dark .kicker,.hero .kicker,.band .kicker{color:var(--honeylight)}
-h1,h2,h3{font-weight:700;line-height:1.15}
-h1{font-size:clamp(32px,5vw,54px);color:var(--white)}
-h2{font-size:clamp(26px,3.6vw,38px);color:var(--deep);margin:10px 0 16px}
-.dark h2,.band h2{color:var(--white)}
-.acc{color:var(--honey)}
-.dark .acc,.hero .acc,.band .acc{color:var(--honeylight)}
-p.lead{font-size:18px;max-width:680px}
-section{padding:80px 0}
-.dark{background:var(--forest);color:#e7efe8}
-.tintbg{background:var(--tint)}
-
-/* hero: image shown whole, text over it on wide screens */
-.hero{position:relative;background:var(--ground)}
-.hero{height:clamp(420px,62vh,600px);overflow:hidden}
-.hero img{width:100%;height:100%;object-fit:cover;object-position:center}
-.hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,38,28,.15) 0%,rgba(22,38,28,.55) 55%,rgba(22,38,28,.88) 100%)}
-.hero .text{position:absolute;left:0;right:0;bottom:0;padding:0 0 56px}
-.hero p{color:#e7efe8;max-width:600px;margin-top:14px;font-size:18px}
-.logo{position:absolute;top:22px;left:24px;width:150px}
-
-/* lift cards */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
-.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 10px 30px rgba(22,38,28,.08)}
-.card .ct{font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--deep);margin-bottom:8px}
-.card p{font-size:16px;color:#2f4a37}
-.pill{display:flex;align-items:center;gap:18px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:14px 26px 14px 14px;box-shadow:0 10px 30px rgba(22,38,28,.08);margin-top:34px;max-width:620px}
-.pill img{height:64px;width:auto}
-.pill .ct{font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13px}
-.pill p{font-size:15px;color:var(--sage)}
-
-/* route diagram */
-.split{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center;margin-top:30px}
-.diagram{background:var(--white);border-radius:18px;padding:18px}
-.diagram svg{width:100%;height:auto;display:block}
-.steps{list-style:none}
-.steps li{display:flex;gap:16px;margin-bottom:20px}
-.disc{flex:0 0 38px;height:38px;border-radius:50%;background:var(--honeylight);color:var(--ground);font-weight:700;display:flex;align-items:center;justify-content:center}
-.steps .t{font-weight:700;color:var(--white)}
-
-/* spec table */
-.spec{width:100%;border-collapse:separate;border-spacing:0;margin-top:30px;background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(22,38,28,.08)}
-.spec td{padding:18px 22px;border-bottom:1px solid var(--line);vertical-align:top;font-size:16px}
-.spec tr:last-child td{border-bottom:0}
-.spec td:first-child{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:var(--sage);width:30%;padding-top:21px}
-
-/* circle insert */
-.circle{display:flex;align-items:center;gap:22px;margin-top:40px}
-.circle img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid var(--white);box-shadow:0 10px 30px rgba(22,38,28,.15)}
-.circle .cap{font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:var(--sage);max-width:300px;line-height:1.7}
-
-/* details band */
-.band{position:relative;background:var(--ground)}
-.band{height:clamp(320px,45vh,440px);overflow:hidden}
-.band img{width:100%;height:100%;object-fit:cover;object-position:center}
-.band .veil{position:absolute;inset:0;background:rgba(22,38,28,.62)}
-.band .text{position:absolute;inset:0;display:flex;align-items:center}
-.band p{color:#e7efe8;max-width:560px}
-
+html{-webkit-text-size-adjust:100%}
+body{font:400 18px/1.65 var(--sans);color:var(--ink);background:#fff;font-variant-numeric:lining-nums}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+img,svg{display:block;max-width:100%}
+a{color:var(--header)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--ground);line-height:1.12}
+h2{font-size:clamp(38px,5vw,56px);margin-bottom:18px}h2 em{color:var(--gold-dark)}
+h1,h2,h3{text-wrap:balance}
+h3{font-size:28px;margin-bottom:8px}
+.kicker{font:700 13px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:12px}
+.lead{font-size:20px;max-width:760px}
+section{padding:88px 0}
+.btn{display:inline-block;background:var(--gold);color:var(--ground);border:1px solid var(--gold);border-radius:1px;padding:14px 22px;font:700 13px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;text-align:center}
+.btn:hover{background:var(--gold-pale)}.ghost{background:none;border-color:var(--gold-dark)}
+.dark{background:var(--ground);color:var(--mist)}.dark h2,.dark h3,.dark h1{color:#fff}.dark em{color:var(--gold-pale)}.dark .kicker{color:var(--gold)}
+.top{background:var(--header);border-bottom:1px solid var(--gold);padding:8px 0}.top .wrap{display:flex;justify-content:space-between;align-items:center}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;padding:0}
+.hero .text{align-self:center;justify-self:end;width:100%;max-width:600px;padding:72px 56px 72px 32px}
+.hero h1{font-size:clamp(46px,5.4vw,76px);line-height:1.04;margin-bottom:20px}.hero p:last-child{font-size:20px}
+.hero img{width:100%;height:100%;max-height:680px;object-fit:cover}
+/* three parts */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:44px}.three div{border-top:1px solid var(--gold);padding-top:20px}
+/* route */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;margin-top:36px}
+.plan text{font:400 17px var(--sans);fill:var(--ink)}.plan .b{font-weight:700;fill:var(--ground)}.plan .w{font-weight:700;fill:#fff}
+.plan .halo{stroke:#FAF8F3;stroke-width:5px;paint-order:stroke}.plan svg{width:100%;height:auto}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);border-top:1px solid var(--gold);padding:20px 0}
+.steps li::before{content:counter(s);font:500 30px/1.1 var(--serif);color:var(--gold)}
+.steps h3{font-size:25px;margin-bottom:4px}
+.note{background:var(--cream);border-left:3px solid var(--gold);padding:20px 24px;margin-top:36px;max-width:860px}.dark .note{background:rgba(255,255,255,.07);color:#fff;max-width:none}.note b{display:block}
+/* specification */
+.spec{margin-top:36px;border-bottom:1px solid var(--gold)}
+.spec div{display:grid;grid-template-columns:220px minmax(0,1fr);gap:4px 32px;border-top:1px solid var(--rule);padding:18px 0;break-inside:avoid}.spec div:first-child{border-color:var(--gold)}
+.spec dt{font:500 25px/1.25 var(--serif);color:var(--ground)}.spec dd{max-width:760px}
+/* figures */
+.fig{width:100%;max-width:860px;border-collapse:collapse;margin-top:36px}.fig th,.fig td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--rule);vertical-align:top}.fig thead th{background:var(--ground);color:#fff;font:500 25px/1.2 var(--serif)}.fig thead small{display:block;font:400 15px/1.4 var(--sans);color:var(--mist);margin-top:4px}.fig tbody th{font-weight:400}.fig td{font-weight:700;white-space:nowrap}.fig .grp th{font:500 23px/1.2 var(--serif);color:var(--ground);padding-top:26px;border-color:var(--gold)}.src{margin-top:12px;font-size:16px;color:var(--ink-muted)}
+/* photo band */
+.photo{position:relative;padding:0;min-height:440px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(11,46,39,.88),rgba(11,46,39,.60) 45%,rgba(11,46,39,.05)),url('https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a9ff6c5bfc1456f8c60d149.jpg') center/cover var(--ground)}
+.photo .wrap{width:100%;padding-top:72px;padding-bottom:72px}.photo p:last-child{max-width:520px;color:#fff;font-size:20px}
 /* checklist */
-.ticks{list-style:none;margin-top:22px}
-.ticks li{padding:14px 0 14px 40px;border-bottom:1px solid var(--line);position:relative}
-.ticks li:before{content:"";position:absolute;left:0;top:15px;width:24px;height:24px;border-radius:50%;background:var(--honey)}
-.ticks li:after{content:"";position:absolute;left:8px;top:20px;width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
-.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:15px 30px;font-size:15px}
-.btn.honey{background:var(--honey);color:#fff}
-.btn.wa{background:var(--wa);color:#fff}
-.btn.line{border:1px solid var(--deep);color:var(--deep)}
-
-/* footer */
-footer{background:var(--ground);color:#e7efe8;padding:70px 0 80px;border-radius:28px 28px 0 0}
-footer .sig{background:#fff;border-radius:18px;padding:12px;max-width:520px;margin-top:26px}
-footer .sig img{width:100%;height:auto;border-radius:10px}
-footer .fine-print{font-size:13px;color:var(--sagepale);margin-top:26px}
-
-@media (max-width:820px){
-  body{font-size:16px}
-  section{padding:56px 0}
-  .wrap{padding:0 16px}
-  .cards{grid-template-columns:1fr}
-  .split{grid-template-columns:1fr}
-  .hero{height:440px}
-  .hero .text{padding:0 0 32px}
-  .band{height:360px}
-  .logo{width:110px;top:14px;left:16px}
-  .pill{border-radius:18px}
-  .spec td{display:block;width:100%!important;border-bottom:0;padding:6px 18px}
-  .spec td:first-child{padding-top:18px}
-  .spec tr{display:block;border-bottom:1px solid var(--line);padding-bottom:12px}
-  .spec tr:last-child{border-bottom:0}
-}
+.cream{background:var(--cream-light)}
+.check{columns:2;column-gap:64px;margin-top:32px}.check li{break-inside:avoid}.check li::before{color:var(--gold-dark)}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.end{padding-top:64px}.end .wrap{padding-bottom:48px}.end .wrap p+p{margin-top:12px}.end small{font-size:15px;color:var(--ink-muted);line-height:1.6}.end img{width:100%;height:auto}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero .text{max-width:none;justify-self:start;padding:56px 32px}.hero img{aspect-ratio:1.25;object-position:center 75%;height:auto}.split{grid-template-columns:1fr;gap:36px}.three{grid-template-columns:1fr;gap:28px}.check{columns:1}}
+@media(max-width:640px){.fig th,.fig td{padding:11px 5px;font-size:16px}.fig thead th{font-size:21px}.wrap{padding:0 20px}.hero .text{padding:44px 20px}section{padding:60px 0}.photo{padding:0}.spec div{grid-template-columns:1fr}.top .btn{padding:12px 14px;letter-spacing:.08em}.btns .btn{width:100%}.end{padding-bottom:0}}
+@media print{.fig thead th,.fig thead small{background:none;color:#000}.fig tr{break-inside:avoid}.top .btn,.btns,.photo,.hero img,.end img{display:none}.kicker,h2,h3,.lead{break-after:avoid}.note,.plan,.three div{break-inside:avoid}.note{margin-top:16px}.hero{display:block}section,.hero .text{padding:16px 0}body{font-size:11pt}h2{font-size:22pt}.dark,.dark h1,.dark h2,.dark h3,.dark em,.dark .kicker,.dark .note{background:none;color:#000}.plan{max-width:300px}.steps li{break-inside:avoid}}
 </style>
 </head>
 <body>
+<header class="top"><div class="wrap"><a href="https://www.barrelsaunauk.com"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a159cbca7ceea4e5718f77f.png" alt="Barrel Sauna UK" width="84" height="84"></a><a class="btn" href="#spec">For your electrician</a></div></header>
 
-<header class="hero">
-  <img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6aca20fbbd6bb710ca2907ac.jpg" alt="Barrel Sauna UK sauna">
-  <div class="veil"></div>
-  <div class="text">
-    <div class="wrap">
-      <div class="kicker">Owner's handbook · Electrical</div>
-      <h1>Connecting your <span class="acc">sauna</span> heater</h1>
-      <p>For saunas with an electric heater. Pass this guide to your electrician before build day, so the supply is ready and planned around your garden.</p>
-    </div>
-  </div>
-</header>
+<div class="hero dark"><div class="text"><p class="kicker">Owner's guide</p><h1>Connecting your <em>sauna heater</em></h1><p>For saunas with an electric heater. Give this guide to your electrician before build day, so the supply is planned in good time.</p></div><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6abba79bcd53dbc0df3071ee.jpg" alt="Barrel sauna with a porch, set into a garden" width="1200" height="900"></div>
 
-<section>
-  <div class="wrap">
-    <div class="kicker">What sits where</div>
-    <h2>One heater, one <span class="acc">supply</span></h2>
-    <p class="lead">Your sauna needs a single dedicated supply for the heater. The heater has its control unit built in, so there is one connection point and nothing else to wire inside the hot room.</p>
+<section><div class="wrap"><p class="kicker">What sits where</p><h2>One heater, <em>one supply</em></h2><p class="lead">Your heater needs its own dedicated supply. Your order tells you which heater you have, and the rating plate on the heater confirms its power.</p>
+<div class="three"><div><h3>The wall heater</h3><p>Our included Harvia heater hangs on the wall of the hot room. You set the time and temperature with the switches on the heater itself.</p></div><div><h3>The pillar heater</h3><p>The Harvia Cilindro stands on the floor behind its safety rail. A digital wall panel sets it, and connects to the heater by its own control cable, not a second mains supply.</p></div><div><h3>App control</h3><p>If you ordered WiFi control, tell your electrician before they start. Some heaters need a separate WiFi kit fitted.</p></div></div></div></section>
 
-    <div class="cards">
-      <div class="card">
-        <div class="ct">The heater</div>
-        <p>The pillar heater stands on the floor of the hot room, on your left as you walk in, behind its safety rail. The supply connects at the heater position.</p>
-      </div>
-      <div class="card">
-        <div class="ct">The control panel</div>
-        <p>The digital wall panel sets the temperature and timer. It connects to the heater by its own control cable, so it is not a second mains supply.</p>
-      </div>
-      <div class="card">
-        <div class="ct">App control</div>
-        <p>Where WiFi control is fitted, the sauna can be switched on and set from your phone. It runs from the same panel and needs no extra wiring.</p>
-      </div>
-    </div>
+<section class="dark"><div class="wrap"><p class="kicker">Planning the cable</p><h2>From your fuse board <em>to the sauna</em></h2>
+<div class="split"><div class="plan"><svg viewBox="0 0 420 430" role="img" aria-label="Plan of a garden. The cable runs from the fuse board along a wall or fence, around the patio, to an isolator on the outside wall of the sauna, then through the wall to the heater.">
+<rect width="420" height="430" fill="#FAF8F3"/>
+<path d="M150 22H404V416" fill="none" stroke="#5A554B" stroke-width="5"/>
+<rect x="14" y="14" width="136" height="92" fill="#fff" stroke="#0B2E27" stroke-width="2"/>
+<text x="26" y="42" class="b">House</text><text x="26" y="88">Fuse board</text><rect x="122" y="70" width="20" height="26" fill="#C9A23F"/>
+<text x="272" y="52" text-anchor="middle">Along a wall or fence</text>
+<rect x="160" y="112" width="190" height="86" fill="#EDE6D3" stroke="#8A6A1C" stroke-dasharray="6 5"/><text x="255" y="161" text-anchor="middle" class="b">Patio</text>
+<path d="M142 83H386V318H346" fill="none" stroke="#C9A23F" stroke-width="5" stroke-dasharray="11 6"/>
+<rect x="40" y="250" width="280" height="140" fill="#fff" stroke="#0B2E27" stroke-width="2"/><path d="M40 270H320M40 370H320" stroke="#8A6A1C" stroke-width="1.5"/>
+<text x="150" y="326" text-anchor="middle" class="b">Sauna</text>
+<path d="M322 318H292" stroke="#C9A23F" stroke-width="5"/>
+<rect x="256" y="300" width="36" height="36" fill="#8A6A1C"/><text x="274" y="358" text-anchor="middle">Heater</text>
+<rect x="322" y="304" width="24" height="28" fill="#0B2E27"/><text x="326" y="354">Isolator</text>
+</svg></div><ol class="steps"><li><div><h3>One cable from your fuse board</h3><p>A single dedicated supply runs from your consumer unit. Your electrician supplies it and sizes it for the length of the run.</p></div></li><li><div><h3>Around the garden, not across it</h3><p>Armoured cable clipped along a wall or fence, or through an existing duct, leaves a finished patio or lawn untouched.</p></div></li><li><div><h3>An isolator at the sauna</h3><p>A weatherproof switch on the outside wall, on the heater side. The supply then runs through the wall to the heater. Ask us if you aren't sure which side that is.</p></div></li></ol></div>
+<div class="note"><b>Get your quotes early</b>Use this guide to ask electricians for prices now. Don't book a fixed date until we have confirmed your installation.</div></div></section>
 
-    <div class="pill">
-      <img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee0cbdaa5e26a96908e5.png" alt="Barrel sauna line drawing">
-      <div>
-        <div class="ct">Electric barrel and modern saunas</div>
-        <p>Harvia pillar heaters with digital panel control, 6kW to 9kW.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<section id="spec"><div class="wrap"><p class="kicker">For your electrician</p><h2>Connection <em>specification</em></h2><p class="lead">Check the rating plate on the heater first, then use the column that matches its power. The heater's manual and rating plate always come first.</p>
+<table class="fig"><thead><tr><th><span class="vh">Figure</span></th><th>4.5kW</th><th>9kW<small>Includes the Cilindro PC90XE</small></th></tr></thead><tbody><tr class="grp"><th colspan="3">Single phase, 230V</th></tr><tr><th>Current at full power</th><td>About 20A</td><td>About 39A</td></tr><tr><th>Fuse</th><td>25A</td><td>50A</td></tr><tr><th>Smallest supply cable</th><td>3 x 2.5mm²</td><td>3 x 10mm²</td></tr><tr class="grp"><th colspan="3">Three phase, 400V</th></tr><tr><th>Fuses</th><td>3 x 10A</td><td>3 x 16A</td></tr><tr><th>Smallest supply cable</th><td>5 x 1.5mm²</td><td>5 x 2.5mm²</td></tr></tbody></table><p class="src">Fuse and cable figures from Harvia, December 2026. Your electrician makes the final choice, to BS 7671.</p>
+<dl class="spec"><div><dt>Connection</dt><dd>Hardwired. A sauna heater is never connected by a plug.</dd></div><div><dt>Circuit</dt><dd>A dedicated circuit from the consumer unit, separate from any hot tub or garden supply.</dd></div><div><dt>Cable</dt><dd>Armoured cable along a wall or fence where possible. The sizes in the table are Harvia's smallest, so a long run may need a thicker one. The final cable to the heater must be heat resistant rubber, H07RN-F or equivalent. Never use PVC cable, because the heat makes it brittle.</dd></div><div><dt>RCD</dt><dd>Harvia advises against connecting its heaters through an RCD. BS 7671 doesn't require one for the heater itself unless the maker recommends it. Follow the manual for the heater fitted. The sauna's other circuits, such as lighting, do need 30mA RCD protection.</dd></div><div><dt>Isolator</dt><dd>Weatherproof isolator on the outside wall. No switches or sockets go inside the hot room, apart from controls built into the heater.</dd></div><div><dt>Lighting</dt><dd>On the Cilindro PC90XE, the heater's control unit can also switch the sauna light, up to 100W.</dd></div><div><dt>Other heaters</dt><dd>If yours is another make or model, such as a HUUM, follow its own manual for every figure.</dd></div><div><dt>Standards</dt><dd>All work to BS 7671, including Section 703 for rooms containing sauna heaters, by a registered electrician (NICEIC, NAPIT, ECA or equivalent). In England and Wales, Part P of the Building Regulations applies too. Anywhere else, your electrician follows the local building rules.</dd></div></dl>
+<div class="note"><b>Who does the electrical work</b>Barrel Sauna UK does not carry out electrical connections. Your own qualified electrician designs, connects, tests and certifies the supply.</div></div></section>
 
-<section class="dark">
-  <div class="wrap">
-    <div class="kicker">Planning the cable route</div>
-    <h2>From your board to the sauna, <span class="acc">out of sight</span></h2>
-    <div class="split">
-      <div class="diagram">
-        <svg viewBox="0 0 520 380" xmlns="http://www.w3.org/2000/svg" font-family="Raleway, Arial, sans-serif">
-          <rect x="0" y="0" width="520" height="380" rx="12" fill="#eef4ef"/>
-          <rect x="20" y="20" width="150" height="90" rx="6" fill="#ffffff" stroke="#1F3D28" stroke-width="2"/>
-          <text x="95" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#1F3D28">HOUSE</text>
-          <rect x="132" y="80" width="26" height="20" rx="3" fill="#C08B41"/>
-          <text x="95" y="96" text-anchor="middle" font-size="11" fill="#50795F">fuse board</text>
-          <rect x="190" y="130" width="160" height="110" rx="6" fill="#dbe7dd" stroke="#8fae86" stroke-width="2" stroke-dasharray="6 5"/>
-          <text x="270" y="190" text-anchor="middle" font-size="14" font-weight="700" fill="#50795F">PATIO</text>
-          <path d="M158 92 L480 92 L480 300 L430 300" fill="none" stroke="#C08B41" stroke-width="4" stroke-dasharray="10 6"/>
-          <text x="330" y="84" text-anchor="middle" font-size="11" fill="#1F3D28">along a wall or fence, no digging</text>
-          <rect x="250" y="262" width="180" height="96" rx="48" fill="#ffffff" stroke="#1F3D28" stroke-width="2"/>
-          <text x="340" y="306" text-anchor="middle" font-size="13" font-weight="700" fill="#1F3D28">SAUNA</text>
-          <circle cx="400" cy="320" r="10" fill="#C08B41"/>
-          <text x="340" y="324" text-anchor="middle" font-size="10" fill="#50795F">heater side</text>
-          <circle cx="440" cy="300" r="9" fill="#1F3D28"/>
-          <text x="476" y="287" text-anchor="end" font-size="10" fill="#1F3D28">isolator</text>
-        </svg>
-      </div>
-      <ol class="steps">
-        <li><span class="disc">1</span><div><div class="t">One cable from your board</div>A single dedicated supply runs from your consumer unit to the sauna. Your electrician supplies and sizes it for the length of the run.</div></li>
-        <li><span class="disc">2</span><div><div class="t">Routed round, not across</div>Armoured cable clipped along a wall or fence, or through an existing duct, so a finished patio or new lawn stays untouched.</div></li>
-        <li><span class="disc">3</span><div><div class="t">An isolator at the sauna</div>A weatherproof switch on the outside wall on the heater side, then the supply runs through the wall to the heater.</div></li>
-      </ol>
-    </div>
-  </div>
-</section>
+<section class="photo dark"><div class="wrap"><p class="kicker">Built in</p><h2>Room <em>to breathe</em></h2><p>Your sauna has vents built in. Keep them clear and open whenever the heater is on.</p></div></section>
 
-<section>
-  <div class="wrap">
-    <div class="kicker">For your electrician</div>
-    <h2>Connection <span class="acc">specification</span></h2>
-    <p class="lead">Figures below are for a 9kW pillar heater with digital panel control. The heater's own installation manual and rating plate always take priority.</p>
-    <table class="spec">
-      <tr><td>Sauna size</td><td>A 9kW heater suits a hot room of 8 to 14m³, so it is matched to the size of your sauna.</td></tr>
-      <tr><td>Connection</td><td>Hardwired. A sauna heater is never connected by a plug.</td></tr>
-      <tr><td>Circuit</td><td>A dedicated circuit from the consumer unit, separate from any hot tub or garden supply.</td></tr>
-      <tr><td>Single phase</td><td>230V 1N. Supply cable 3 x 10mm², drawing around 39A at full power.</td></tr>
-      <tr><td>Three phase</td><td>400V 3N. Supply cable 5 x 2.5mm².</td></tr>
-      <tr><td>Protection</td><td>Breaker and RCD protection sized by your electrician to the heater manual and BS 7671.</td></tr>
-      <tr><td>Cable</td><td>Armoured cable, run along a wall or fence where possible. Inside the hot room, cable must be rated for sauna temperatures.</td></tr>
-      <tr><td>Isolator</td><td>Weatherproof isolator outside the sauna, on the heater side.</td></tr>
-      <tr><td>Lighting</td><td>The heater's control unit can also switch the sauna light, up to 100W.</td></tr>
-      <tr><td>Standards</td><td>All work to BS 7671, including Section 703 for rooms containing sauna heaters, and Part P of the Building Regulations, by a registered electrician (NICEIC, NAPIT, ECA or equivalent).</td></tr>
-    </table>
+<section class="cream"><div class="wrap"><p class="kicker">Before your first sauna</p><h2>First heat, <em>step by step</em></h2>
+<ol class="steps check"><li><div><h3>Wait for your electrician</h3><p>The connection is finished and tested, and you have the certificate. Don't switch the heater on before that.</p></div></li><li><div><h3>Check the stones</h3><p>They should be loaded loosely, as the heater manual shows, so air can move between them.</p></div></li><li><div><h3>Clear the heater</h3><p>Take off any packaging and labels. Nothing should rest on the heater or its safety rail, or hang near it.</p></div></li><li><div><h3>Open the vents</h3><p>Keep them open while the sauna heats and while you use it.</p></div></li><li><div><h3>Heat it once with nobody inside</h3><p>A new heater can smell a little, and may give off a small amount of smoke. This is normal. Don't pour water on the stones during this first heat unless the manual says to.</p></div></li><li><div><h3>Let it cool and air it</h3><p>Leave the door open until the room is fresh. If the manual says to, heat it empty again.</p></div></li><li><div><h3>Enjoy it</h3><p>Pour small ladles of clean, fresh water on hot stones. Never pour water on the controls.</p></div></li></ol>
+<div class="note"><b>Every time you use it</b>Check that nothing is on or near the heater before you switch it on. If you use an app or a timer, check the room first.</div>
+<div class="note"><b>Stop if something isn't right</b>If you see steady smoke, notice a new burning smell, or the breaker trips more than once, switch off at the isolator, get everyone out and call your electrician.</div>
+<div class="note"><b>Keep your certificate</b>Keep your electrician's installation certificate with this guide. We may ask for it if you ever make a warranty claim, because damage caused by unsuitable wiring isn't covered.</div>
+<div class="btns"><a class="btn" href="mailto:info@barrelsaunauk.com">Ask us a question</a><a class="btn ghost" href="https://www.harvia.com/en/products/HPC904XE/cilindro-pc90xe-90-kw-steel" target="_blank" rel="noopener">Harvia Cilindro PC90XE</a></div></div></section>
 
-    <div class="circle">
-      <img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a9ff6c5bfc1456f8c60d149.jpg" alt="Stainless ventilation grille on thermowood">
-      <div class="cap">Ventilation built into every sauna in our Welsh workshop</div>
-    </div>
-  </div>
-</section>
-
-<div class="band">
-  <img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6aca25634770fb500bcf3073.jpg" alt="Barrel Sauna UK sauna outdoors">
-  <div class="veil"></div>
-  <div class="text">
-    <div class="wrap">
-      <div class="kicker">The details</div>
-      <h2>Made to live <span class="acc">outdoors</span>, all year</h2>
-      <p>Thermowood, stainless bands and fittings, built to sit outside through a Welsh winter and heat up fast.</p>
-    </div>
-  </div>
-</div>
-
-<section class="tintbg">
-  <div class="wrap">
-    <div class="kicker">Before first use</div>
-    <h2>A quick <span class="acc">checklist</span></h2>
-    <ul class="ticks">
-      <li>Make sure the heater stones are loaded as shown in the heater manual before switching on.</li>
-      <li>Check nothing is resting on or against the heater or its safety rail.</li>
-      <li>Test the RCD using its test button.</li>
-      <li>Switch on at the panel and set your temperature. The first heat can give off a slight smell as the heater beds in. This is normal.</li>
-      <li>Keep the door closed and the vents open while the sauna heats.</li>
-      <li>Keep your electrician's installation certificate with this guide. It keeps your warranty valid.</li>
-    </ul>
-    <div class="btns">
-      <a class="btn line" href="https://www.harvia.com/en/products/HPC904XE/cilindro-pc90xe-90-kw-steel">Heater manual and data</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="kicker">Your new sauna</div>
-    <h2 style="color:#fff;margin-top:10px">Made to be <span class="acc" style="color:var(--honeylight)">enjoyed</span></h2>
-    <p>Everything your electrician needs is in this guide, on the heater's rating plate and in its installation manual.</p>
-    <p style="margin-top:22px">The Barrel Sauna UK Team</p>
-    <div class="sig"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a96e859fac7854efe0a2fdc.jpeg" alt="Barrel Sauna UK"></div>
-    <p class="fine-print">Electrical work must be carried out by a qualified electrician. Barrel Sauna UK does not carry out electrical connections.</p>
-  </div>
-</footer>
-
+<footer class="end"><div class="wrap"><h3>The Barrel Sauna UK Team</h3><p><small>Barrel Sauna UK is a trading name of Thermal Living Limited. Company no. 17055364. Registered office: 14 Museum Place, Cardiff, CF10 3BH.</small></p></div><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a96e859fac7854efe0a2fdc.jpeg" width="1600" height="534" alt="Barrel Sauna UK. info@barrelsaunauk.com, +44 2920 676731, www.barrelsaunauk.com"></footer>
 </body>
 </html>
